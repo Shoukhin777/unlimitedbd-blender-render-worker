@@ -1,0 +1,57 @@
+{
+  "schema_version": "1.0",
+  "name": "unlimitedbd-blender-render-worker",
+  "title": "UnlimitedBD Blender Render Worker",
+  "summary": "Run one bounded Blender background render job against an explicitly trusted .blend file, saving frames to a fresh local job directory.",
+  "collection": "UnlimitedBD Labs",
+  "attribution": "Created and owned by Shoukhin.",
+  "license": "MIT",
+  "language": "Python",
+  "runtime": "Python 3.10+",
+  "dependencies": "Python standard library",
+  "interface": {
+    "kind": "cli",
+    "example": "python tool.py example.json",
+    "inputs": "Inclusive frame range, optional output dimensions, and operator-supplied Blender executable and trusted scene path.",
+    "outputs": "Dry-run job plan or PNG output frames from a CPU Cycles worker, with actual output file count.",
+    "limitations": "Trusted scene files only; disabling automatic Python execution is not a sandbox. No network dispatch, GPU allocation, arbitrary client scripts or encoding. At most 12 frames, 512 pixels per dimension, 2 CPU threads and one Cycles sample; job timeout 120 seconds."
+  },
+  "source_files": [
+    "core.py",
+    "tool.py",
+    "example.json",
+    "blender_worker.py"
+  ],
+  "test_files": [
+    "test_core.py"
+  ],
+  "test_command": "python -m unittest -v",
+  "topics": [
+    "blender",
+    "render-worker",
+    "render-farm",
+    "animation",
+    "job-runner",
+    "python",
+    "open-source",
+    "unlimitedbd-labs",
+    "automation"
+  ],
+  "hashtags": [
+    "#Blender",
+    "#RenderWorker",
+    "#RenderFarm",
+    "#Animation",
+    "#JobRunner",
+    "#Python",
+    "#OpenSource",
+    "#UnlimitedbdLabs",
+    "#Automation"
+  ],
+  "docs": {
+    "readme": "README.md",
+    "llms": "llms.txt"
+  },
+  "discovery_text": "Run one bounded Blender background render job against an explicitly trusted .blend file, saving frames to a fresh local job directory. Inputs: Inclusive frame range, optional output dimensions, and operator-supplied Blender executable and trusted scene path. Outputs: Dry-run job plan or PNG output frames from a CPU Cycles worker, with actual output file count. Limits: Trusted scene files only; disabling automatic Python execution is not a sandbox. No network dispatch, GPU allocation, arbitrary client scripts or encoding. At most 12 frames, 512 pixels per dimension, 2 CPU threads and one Cycles sample; job timeout 120 seconds.",
+  "metadata_format": "UnlimitedBD Labs custom discovery metadata; not execution authorization."
+}
